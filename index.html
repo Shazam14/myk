@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyKwin — Buy 1 Get 1 Grilled Burgers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:    #FFD700;
+      --yellow-dk: #F59E0B;
+      --black:     #0D0D0D;
+      --black-2:   #1A1A1A;
+      --black-3:   #242424;
+      --white:     #FAFAFA;
+      --gray:      #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--yellow);
+    }
+    .nav-logo {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 1.7rem;
+      color: var(--yellow);
+      letter-spacing: 3px;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow) !important;
+      color: var(--black) !important;
+      padding: 0.45rem 1.3rem !important;
+      border-radius: 6px;
+      font-weight: 800 !important;
+    }
+    .nav-cta:hover { background: var(--yellow-dk) !important; color: var(--black) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      padding: 64px 2.5rem 0;
+      overflow: hidden;
+    }
+
+    /* diagonal yellow slab */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -5%;
+      top: 0; bottom: 0;
+      width: 48%;
+      background: var(--yellow);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    /* grid lines background */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      max-width: 520px;
+      animation: fadeLeft 0.8s ease both;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: clamp(4.5rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: -1px;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 .yellow { color: var(--yellow); }
+    .hero h1 .outline {
+      -webkit-text-stroke: 2px var(--yellow);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 1.2rem 0 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      border: 2px solid var(--yellow);
+    }
+    .btn-yellow:hover { background: var(--yellow-dk); border-color: var(--yellow-dk); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* right side big text */
+    .hero-right {
+      position: absolute; right: 0; top: 50%; z-index: 1;
+      transform: translateY(-50%);
+      width: 48%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .bogo-badge {
+      font-family: 'Black Han Sans', sans-serif;
+      text-align: center;
+      line-height: 1;
+      color: var(--black);
+    }
+    .bogo-badge .buy { font-size: clamp(1rem, 2.5vw, 1.8rem); letter-spacing: 4px; text-transform: uppercase; }
+    .bogo-badge .one { font-size: clamp(5rem, 12vw, 10rem); line-height: 0.85; }
+    .bogo-badge .get { font-size: clamp(1rem, 2.5vw, 1.8rem); letter-spacing: 4px; text-transform: uppercase; }
+    .bogo-badge .free {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.9;
+      -webkit-text-stroke: 3px var(--black);
+      color: transparent;
+      background: var(--black);
+      -webkit-background-clip: text;
+      filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+    }
+    .bogo-sub {
+      color: var(--black);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      opacity: 0.6;
+    }
+
+    /* stat pills */
+    .hero-stats {
+      display: flex; gap: 1.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex; flex-direction: column;
+    }
+    .stat-num {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 2rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ─── STRIP ─── */
+    .strip {
+      background: var(--yellow);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 2px solid rgba(0,0,0,0.1);
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+    .strip-inner {
+      display: inline-flex; gap: 2.5rem;
+      animation: marquee 20s linear infinite;
+    }
+    .strip-item {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--black);
+    }
+    .strip-sep { color: rgba(0,0,0,0.3); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 5rem 2.5rem; position: relative; z-index: 1; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      font-weight: 600;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    /* ─── MENU ─── */
+    .menu-section { background: var(--black-2); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .menu-card {
+      background: var(--black-3);
+      border: 1px solid rgba(255,215,0,0.08);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .menu-card:hover { border-color: var(--yellow); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(255,215,0,0.1); }
+
+    .card-top {
+      background: var(--yellow);
+      padding: 2rem 1.5rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-top::after {
+      content: '';
+      position: absolute; bottom: -20px; right: -20px;
+      width: 80px; height: 80px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 50%;
+    }
+    .card-emoji { font-size: 3rem; line-height: 1; }
+    .card-tag {
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    .card-body { padding: 1.5rem; }
+    .card-name {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .card-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    /* ─── BOGO HIGHLIGHT ─── */
+    .bogo-section {
+      background: var(--yellow);
+      text-align: center;
+      padding: 5rem 2.5rem;
+    }
+    .bogo-section .section-label { color: var(--black); opacity: 0.5; }
+    .bogo-section .section-title { color: var(--black); }
+    .bogo-section .section-sub { color: rgba(0,0,0,0.6); margin: 0 auto 2.5rem; }
+
+    .bogo-cards {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+    .bogo-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      width: 200px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .bogo-card:hover { transform: translateY(-5px) rotate(-1deg); }
+    .bogo-card-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .bogo-card-name {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 1.2rem;
+      color: var(--yellow);
+      margin-bottom: 0.4rem;
+      letter-spacing: 1px;
+    }
+    .bogo-card-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+    /* ─── BRANCHES ─── */
+    .branches-section { background: var(--black); }
+
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .branch-card {
+      border: 1px solid rgba(255,215,0,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--black-2);
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .branch-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--yellow);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .branch-card:hover { border-color: rgba(255,215,0,0.3); }
+    .branch-card:hover::before { transform: scaleY(1); }
+
+    .branch-num {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 3rem;
+      color: rgba(255,215,0,0.08);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .branch-name { font-weight: 800; font-size: 1rem; color: var(--white); margin-bottom: 0.3rem; }
+    .branch-addr { font-size: 0.85rem; color: var(--gray); line-height: 1.5; }
+    .branch-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      margin-top: 0.75rem;
+      background: rgba(255,215,0,0.1);
+      color: var(--yellow);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+    }
+    .branch-badge.open-24 { background: rgba(0,200,100,0.1); color: #00C864; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--black-2);
+      text-align: center;
+      border-top: 1px solid rgba(255,215,0,0.1);
+      border-bottom: 1px solid rgba(255,215,0,0.1);
+    }
+    .cta-section .section-title { font-size: clamp(2.5rem, 7vw, 5.5rem); }
+    .cta-section .section-sub { margin: 1rem auto 2.5rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 2px solid var(--yellow);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .foot-logo {
+      font-family: 'Black Han Sans', sans-serif;
+      font-size: 2rem;
+      color: var(--yellow);
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+    .foot-logo span { color: rgba(255,255,255,0.3); }
+    .foot-tagline { font-size: 0.8rem; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+    .foot-links { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0; flex-wrap: wrap; }
+    .foot-links a { color: var(--gray); text-decoration: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--yellow); }
+    .foot-copy { font-size: 0.72rem; color: rgba(255,255,255,0.15); margin-top: 1rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero::after { display: none; }
+      .hero-right { display: none; }
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding-bottom: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">My<span>Kwin</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#bogo">BOGO</a></li>
+    <li><a href="#branches">Branches</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">🍔 Cebu's Grilled Burger King</div>
+    <h1>
+      <span class="yellow">My</span>Kwin<br>
+      <span class="outline">Grilled</span><br>
+      Burgers
+    </h1>
+    <p class="hero-sub">Buy 1 · Get 1 · Always</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-yellow">Order Now</a>
+      <a href="#bogo" class="btn-outline">See the Deal →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">B1G1</span>
+        <span class="stat-label">Everything</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Open Daily</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Branches</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="bogo-badge">
+      <div class="buy">Buy</div>
+      <div class="one">1</div>
+      <div class="get">Get</div>
+      <div class="one" style="color:transparent;-webkit-text-stroke:4px #0D0D0D;">1</div>
+      <div class="bogo-sub">On Everything</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">BUY 1 GET 1 <span class="strip-sep">✦</span></span>
+    <span class="strip-item">GRILLED BURGERS <span class="strip-sep">✦</span></span>
+    <span class="strip-item">CRISPY FRIES <span class="strip-sep">✦</span></span>
+    <span class="strip-item">RED PASSION LEMONADE <span class="strip-sep">✦</span></span>
+    <span class="strip-item">OPEN 24/7 <span class="strip-sep">✦</span></span>
+    <span class="strip-item">CEBU'S BEST DEAL <span class="strip-sep">✦</span></span>
+    <span class="strip-item">BUY 1 GET 1 <span class="strip-sep">✦</span></span>
+    <span class="strip-item">GRILLED BURGERS <span class="strip-sep">✦</span></span>
+    <span class="strip-item">CRISPY FRIES <span class="strip-sep">✦</span></span>
+    <span class="strip-item">RED PASSION LEMONADE <span class="strip-sep">✦</span></span>
+    <span class="strip-item">OPEN 24/7 <span class="strip-sep">✦</span></span>
+    <span class="strip-item">CEBU'S BEST DEAL <span class="strip-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="inner">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">The Menu</h2>
+    <p class="section-sub">Every item on the menu comes with the Buy 1 Get 1 deal. Yes, everything.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-top">
+          <span class="card-emoji">🍔</span>
+          <span class="card-tag">⭐ Signature</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Grilled Burger</div>
+          <p class="card-desc">Our famous flame-grilled patty — smoky, juicy, and packed with flavor. Topped and ready to go.</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="card-top">
+          <span class="card-emoji">🍟</span>
+          <span class="card-tag">Classic</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Crispy Fries</div>
+          <p class="card-desc">Golden, crispy, perfectly salted fries. The perfect sidekick to every burger order.</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="card-top" style="background:#1A1A1A;border-bottom:2px solid var(--yellow);">
+          <span class="card-emoji">🍋</span>
+          <span class="card-tag" style="background:var(--yellow);color:var(--black);">Fan Fave</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Red Passion Lemonade</div>
+          <p class="card-desc">Our signature drink — sweet, tangy, and refreshing. The perfect wash-down for the grill.</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="card-top">
+          <span class="card-emoji">🥤</span>
+          <span class="card-tag">Drinks</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">More Favorites</div>
+          <p class="card-desc">Check our full menu at any branch or on our Facebook page for the complete lineup of drinks and sides.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOGO SECTION -->
+<section class="bogo-section" id="bogo">
+  <div class="inner">
+    <p class="section-label">The Deal</p>
+    <h2 class="section-title" style="color:var(--black);">Everything is BOGO.</h2>
+    <p class="section-sub">Buy 1 Get 1 on ALL products — burgers, fries, drinks, everything. No exceptions, no fine print.</p>
+    <div class="bogo-cards">
+      <div class="bogo-card">
+        <div class="bogo-card-icon">🍔</div>
+        <div class="bogo-card-name">Burgers</div>
+        <div class="bogo-card-desc">Buy 1 grilled burger, get another one free.</div>
+      </div>
+      <div class="bogo-card">
+        <div class="bogo-card-icon">🍟</div>
+        <div class="bogo-card-name">Fries</div>
+        <div class="bogo-card-desc">Double the fries, same price.</div>
+      </div>
+      <div class="bogo-card">
+        <div class="bogo-card-icon">🥤</div>
+        <div class="bogo-card-name">Drinks</div>
+        <div class="bogo-card-desc">Two drinks for the price of one, always.</div>
+      </div>
+      <div class="bogo-card">
+        <div class="bogo-card-icon">🌙</div>
+        <div class="bogo-card-name">24/7</div>
+        <div class="bogo-card-desc">Late night craving? We're always open.</div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="#order" class="btn-yellow">Grab the Deal Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section class="branches-section" id="branches">
+  <div class="inner">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Our Branches</h2>
+    <p class="section-sub">Multiple locations across Cebu — open 24 hours, 7 days a week.</p>
+    <div class="branches-grid">
+      <div class="branch-card">
+        <div class="branch-num">01</div>
+        <div class="branch-name">Talisay (San Isidro)</div>
+        <div class="branch-addr">San Isidro, Talisay City, Cebu<br>Across Cebu South Medical Center</div>
+        <span class="branch-badge open-24">● Open 24 Hours</span>
+      </div>
+      <div class="branch-card">
+        <div class="branch-num">02</div>
+        <div class="branch-name">Guadalupe</div>
+        <div class="branch-addr">Guadalupe, Cebu City</div>
+        <span class="branch-badge open-24">● Open 24 Hours</span>
+      </div>
+      <div class="branch-card">
+        <div class="branch-num">03</div>
+        <div class="branch-name">Urgello</div>
+        <div class="branch-addr">Urgello Street, Cebu City</div>
+        <span class="branch-badge open-24">● Open 24 Hours</span>
+      </div>
+      <div class="branch-card">
+        <div class="branch-num">04</div>
+        <div class="branch-name">Tabok, Mandaue</div>
+        <div class="branch-addr">Tabok Mandaue Mercado, Mandaue City</div>
+        <span class="branch-badge" style="background:rgba(255,215,0,0.1);color:var(--yellow);">🔥 Opening Soon</span>
+      </div>
+      <div class="branch-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:160px;background:transparent;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📍</div>
+          <div style="font-weight:800;font-size:0.9rem;">More Coming Soon</div>
+          <div style="font-size:0.8rem;margin-top:0.3rem;color:rgba(255,255,255,0.15);">Expanding across Cebu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="order">
+  <div class="inner">
+    <p class="section-label">Get Your Order</p>
+    <h2 class="section-title">Hungry? Let's Go.</h2>
+    <p class="section-sub">Call us, find us on delivery apps, or walk in to your nearest branch. Open 24/7.</p>
+    <div class="cta-btns">
+      <a href="tel:+639951436211" class="btn-yellow">📞 0995 143 6211</a>
+      <a href="https://www.facebook.com/p/MyKwin-Philippines-61564067094556/" target="_blank" class="btn-outline">Facebook Page →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">MyKwin <span>PH</span></div>
+  <div class="foot-tagline">Buy 1 Get 1 Grilled Burgers · Open 24/7 · Cebu</div>
+  <div class="foot-links">
+    <a href="#menu">Menu</a>
+    <a href="#bogo">BOGO Deal</a>
+    <a href="#branches">Branches</a>
+    <a href="https://www.facebook.com/p/MyKwin-Philippines-61564067094556/" target="_blank">Facebook</a>
+    <a href="tel:+639951436211">Contact</a>
+  </div>
+  <div class="foot-copy">© 2025 MyKwin Philippines. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
